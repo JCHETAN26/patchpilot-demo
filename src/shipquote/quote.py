@@ -43,7 +43,7 @@ def total_weight(items: list[Item]) -> Decimal:
 
 def bulk_discount(weight: Decimal) -> Decimal:
     """Discount rate for an order weighing `weight` kg: the highest tier it qualifies for."""
-    for min_weight, rate in BULK_TIERS:
+    for min_weight, rate in reversed(BULK_TIERS):
         if weight >= min_weight:
             return rate
     return Decimal("0")

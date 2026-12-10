@@ -31,3 +31,18 @@ def test_free_shipping_is_domestic_only():
 def test_unknown_zone():
     with pytest.raises(ValueError):
         quote([BOOK], "mars")
+
+
+SOFA = Item("sofa", D("40.00"), D("30"))
+
+
+def test_no_bulk_discount_under_20kg():
+    assert quote([LAMP], "world") == D("19.99")             # 4.99 + 2.5 * 6.00
+
+
+def test_bulk_discount_over_20kg():
+    assert quote([SOFA], "europe") == D("93.49")            # (4.99 + 30 * 3.50) * 0.85
+
+
+def test_bigger_bulk_discount_over_50kg():
+    assert quote([SOFA, SOFA], "europe") == D("150.49")     # (4.99 + 60 * 3.50) * 0.70
